@@ -1,92 +1,91 @@
-# 🦉 OPass
+<h1 align="center">🦉 OPass</h1>
+
+<p align="center"><b>Owl KeyForge Password Generator</b><br/>
+Secure passwords · passphrases · PINs · strength scoring · bulk · history · export</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OPass-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OUtility-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OPass** — Owl KeyForge Password Generator
+<p align="center">
+  <a href="https://github.com/owlsecx/OPass/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** Generate credentials only for accounts and systems
+> you own or are permitted to manage.
 
 ## 📌 Overview
 
-OPass is a command-line password and passphrase generator built on cryptographically secure randomness. It produces passwords, word-based passphrases and numeric PINs, and can score the strength of an existing password.
+> 🔓 Fully open source (GNU GPL-3.0) · standard library only — no dependencies.
 
----
+OPass is a **cryptographically secure** password toolkit built on Python's
+`secrets` CSPRNG. It generates **passwords** with custom charsets and guaranteed
+category coverage, diceware-style **passphrases** from a built-in word list,
+numeric **PINs**, and large **bulk batches** exported to CSV. Every result is
+scored for **entropy-based strength**, with pattern penalties for repeats,
+sequences and known-bad passwords. It keeps a **session history**, remembers
+your **defaults**, and can copy a single result to the **clipboard**. Runs as an
+interactive menu or a non-interactive CLI.
+
+## 💭 Why I built this
+
+Password quality is only as good as the randomness behind it, and most quick
+generators lean on `random` instead of a CSPRNG, skip charset-coverage
+guarantees, or give you no honest strength estimate. I wanted one offline tool
+that uses `secrets` properly, guarantees at least one character from each enabled
+class, scores entropy with real pattern penalties, and still does the everyday
+things — passphrases, PINs, bulk export — without pulling in a single dependency.
 
 ## ✨ Features
 
-- Cryptographically secure password generation with configurable length
-- Word-based passphrase generation with a customizable word count and separator
-- Numeric PIN generation of a chosen length
-- Strength scoring of a supplied password
-- Batch generation of multiple values in a single run
-- Optional exclusion of symbols from generated passwords
+- **Passwords** — custom length and L/U/D/S charset, easy-read and hex modes
+- **Passphrases** — diceware-style from a built-in word list, custom separator
+- **PINs** — secure numeric PINs (4–32 digits)
+- **Bulk** generation → CSV with per-password strength columns
+- **Strength scoring** — entropy bits + penalties, visual bar, advice
+- **Session history** (view / export / copy) and persistent **settings**
+- Optional **clipboard** copy (xclip / xsel / wl-copy)
+- Interactive menu TUI and a non-interactive CLI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OPass.git
+cd OPass
+pip install .        # stdlib only, no dependencies
+# or: python3 -m opass
+```
 
 ## 🚀 Usage
 
 ```bash
-./OPass --gen -l 20 -n 5
-./OPass --passphrase -w 5 --sep -
-./OPass --pin -l 6
-./OPass --check 'P@ssw0rd'
-./OPass --help
+OPass                           # interactive menu
+OPass --gen -n 5 -l 20          # 5 passwords, length 20
+OPass --gen --no-symbols -l 24  # exclude symbols
+OPass --passphrase -w 5         # a 5-word passphrase
+OPass --pin -l 8                # an 8-digit PIN
+OPass --check 'Tr0ub4dour&3'    # score a password
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`opass/`): `colours`, `clipboard`, `banner_help`, `ui`,
+`config` (settings + session history), `core` (charsets & generators),
+`scoring`, `output_helpers`, `modules` (interactive modes), `menu`,
+`signal_handler`, `cli` and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OPass --help   # watch every network call
-firejail --net=none ./OPass --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).

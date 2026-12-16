@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opass"
+version = "1.0"
+description = "Owl KeyForge Password Generator — cryptographically secure passwords, passphrases and PINs with entropy-based strength scoring, bulk CSV export, session history and persistent settings"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["password", "passphrase", "generator", "secrets", "entropy", "diceware", "pin", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OPass = "opass.entry_point:main"
+
+[tool.setuptools]
+packages = ["opass"]

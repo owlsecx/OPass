@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OPass
+GenericName=Password Generator
+Comment=Cryptographically secure passwords, passphrases & PINs — strength scoring, bulk CSV export, session history, settings
+Exec=x-terminal-emulator -e bash -c "OPass; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=Utility;Security;
+Keywords=OPass;owlsec;password;passphrase;pin;generator;secrets;entropy;
+StartupNotify=true

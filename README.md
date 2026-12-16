@@ -19,8 +19,7 @@ Secure passwords · passphrases · PINs · strength scoring · bulk · history �
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** Generate credentials only for accounts and systems
-> you own or are permitted to manage.
+> ⚠️ **AUTHORISED USE ONLY** — Generate credentials only for accounts and systems you own or are permitted to manage. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -54,6 +53,12 @@ things — passphrases, PINs, bulk export — without pulling in a single depend
 - **Session history** (view / export / copy) and persistent **settings**
 - Optional **clipboard** copy (xclip / xsel / wl-copy)
 - Interactive menu TUI and a non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 

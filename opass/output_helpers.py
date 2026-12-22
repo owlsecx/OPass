@@ -9,7 +9,7 @@ import sys
 from .banner_help import _VERSION
 from .clipboard import _copy_to_clipboard
 from .colours import C, color
-from .config import _CFG
+from .config import _CFG, _private_export
 from .scoring import _STRENGTH_COLOR, score_password
 from .ui import _prompt_bool, now_str, ok, section, ts_compact, warn
 
@@ -33,7 +33,7 @@ def _display_passwords(passwords: List[str]) -> None:
 def _save_passwords(passwords: List[str], out_dir: str) -> str:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     path = os.path.join(out_dir, f"opass_{ts_compact()}.txt")
-    with open(path, "w", encoding="utf-8") as f:
+    with _private_export(path, encoding="utf-8") as f:
         f.write(f"# OPass {_VERSION} — Generated {now_str()}\n")
         f.write(f"# Total: {len(passwords)}\n\n")
         for pw in passwords:
@@ -44,7 +44,7 @@ def _save_passwords(passwords: List[str], out_dir: str) -> str:
 def _save_bulk_csv(passwords: List[str], out_dir: str) -> str:
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     path = os.path.join(out_dir, f"opass_bulk_{ts_compact()}.csv")
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    with _private_export(path, newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["index", "password", "length",
                     "strength", "entropy_bits", "charset"])

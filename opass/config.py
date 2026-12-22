@@ -12,6 +12,26 @@ from .ui import err, now_str, ok, warn
 # ═══════════════════════════════════════════════════════════════
 
 
+
+from contextlib import contextmanager
+from tempfile import NamedTemporaryFile
+
+
+@contextmanager
+def _private_export(path, **kwargs):
+    """Replace the destination only after a complete, owner-only write."""
+    target = Path(path)
+    with NamedTemporaryFile("w", dir=target.parent, delete=False, **kwargs) as stream:
+        temp = Path(stream.name)
+        try:
+            yield stream
+            stream.close()
+            temp.replace(target)
+        finally:
+            stream.close()
+            temp.unlink(missing_ok=True)
+
+
 class OGenConfig:
     """Persistent configuration with JSON load/save."""
 
@@ -21,7 +41,7 @@ class OGenConfig:
         use_digits=True, use_symbols=True,
         easy_read=False, hex_mode=False,
         output_dir="opass_results",
-        save_output=True,
+        save_output=False,
         word_count=4, separator="-",
         pin_length=6,
         bulk_count=100,
@@ -97,7 +117,7 @@ class _History:
         os.makedirs(out_dir, exist_ok=True)
         path = os.path.join(out_dir, "opass_history.json")
         try:
-            with open(path, "w", encoding="utf-8") as f:
+            with _private_export(path, encoding="utf-8") as f:
                 json.dump(self._entries, f, indent=2, ensure_ascii=False)
             return path
         except OSError as exc:

@@ -8,7 +8,7 @@ version = "1.0"
 description = "Owl KeyForge Password Generator — cryptographically secure passwords, passphrases and PINs with entropy-based strength scoring, bulk CSV export, session history and persistent settings"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["password", "passphrase", "generator", "secrets", "entropy", "diceware", "pin", "owlsec"]
 classifiers = [

@@ -5,7 +5,7 @@ import sys
 
 from .banner_help import _VERSION
 from .config import _CFG
-from .core import build_charset, generate_passphrase, generate_password, generate_pin
+from .core import build_charset, generate_passphrase, generate_password, generate_pattern, generate_pin, generate_pronounceable
 from .scoring import score_password
 
 # ═══════════════════════════════════════════════════════════════
@@ -25,6 +25,8 @@ def _run_cli(argv) -> bool:
     g.add_argument("--gen", action="store_true", help="Generate password(s)")
     g.add_argument("--passphrase", action="store_true", help="Generate passphrase(s)")
     g.add_argument("--pin", action="store_true", help="Generate numeric PIN(s)")
+    g.add_argument("--pronounce", action="store_true", help="Generate pronounceable password(s)")
+    g.add_argument("--pattern", metavar="TPL", help="Generate from a template (A a #/d !/s ? c v C V x X, \\ escapes)")
     g.add_argument("--check", metavar="PW", help="Score the strength of a password")
     ap.add_argument("-l", "--length", type=int, default=0, help="Password/PIN length")
     ap.add_argument("-n", "--count", type=int, default=1, help="How many to generate")
@@ -49,6 +51,19 @@ def _run_cli(argv) -> bool:
         length = args.length if args.length else _CFG.pin_length
         for _ in range(cnt):
             print(generate_pin(max(4, length)))
+        return True
+
+    if args.pronounce:
+        length = args.length if args.length else 14
+        for _ in range(cnt):
+            pw, _bits = generate_pronounceable(length, add_digits=True, add_symbol=not args.no_symbols)
+            print(pw)
+        return True
+
+    if args.pattern:
+        for _ in range(cnt):
+            pw, _bits = generate_pattern(args.pattern)
+            print(pw)
         return True
 
     if args.gen:

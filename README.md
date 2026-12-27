@@ -1,25 +1,22 @@
 <h1 align="center">🦉 OPass</h1>
 
 <p align="center"><b>Owl KeyForge Password Generator</b><br/>
-Secure passwords · passphrases · PINs · strength scoring · bulk · history · export</p>
+Secure passwords · passphrases · PINs · pronounceable · patterns · strength scoring · bulk · history · export</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
   <img src="https://img.shields.io/badge/Category-OUtility-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OUtility"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/owlsecx/OPass/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
-  <a href="https://owlsec.org"><b>owlsec.org</b></a>
-</p>
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Generate credentials only for accounts and systems you own or are permitted to manage. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY.** Generate credentials only for accounts and systems
+> you own or are permitted to manage.
 
 ## 📌 Overview
 
@@ -48,17 +45,13 @@ things — passphrases, PINs, bulk export — without pulling in a single depend
 - **Passwords** — custom length and L/U/D/S charset, easy-read and hex modes
 - **Passphrases** — diceware-style from a built-in word list, custom separator
 - **PINs** — secure numeric PINs (4–32 digits)
+- **Pronounceable** — easy-to-say passwords from alternating syllables (CSPRNG)
+- **Pattern templates** — generate from a template (`A`/`a` letters, `#`/`d` digit, `!`/`s` symbol, `c`/`v` consonant/vowel, `x`/`X` hex)
 - **Bulk** generation → CSV with per-password strength columns
 - **Strength scoring** — entropy bits + penalties, visual bar, advice
 - **Session history** (view / export / copy) and persistent **settings**
 - Optional **clipboard** copy (xclip / xsel / wl-copy)
 - Interactive menu TUI and a non-interactive CLI
-
-## ⚙️ Requirements
-
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
@@ -77,6 +70,8 @@ OPass --gen -n 5 -l 20          # 5 passwords, length 20
 OPass --gen --no-symbols -l 24  # exclude symbols
 OPass --passphrase -w 5         # a 5-word passphrase
 OPass --pin -l 8                # an 8-digit PIN
+OPass --pronounce -n 3          # 3 pronounceable passwords
+OPass --pattern 'Aaaa####!'     # build from a template
 OPass --check 'Tr0ub4dour&3'    # score a password
 ```
 

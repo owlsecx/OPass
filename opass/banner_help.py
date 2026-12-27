@@ -9,7 +9,7 @@ from .colours import C, _term_width, color
 # ═══════════════════════════════════════════════════════════════
 
 
-_VERSION = "v1.0"
+_VERSION = "v2.0.0"
 
 def banner() -> None:
     W = _term_width()

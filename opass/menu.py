@@ -3,7 +3,7 @@ from __future__ import annotations
 from .banner_help import banner, show_help
 from .colours import C, _term_width, color
 from .config import _HISTORY
-from .modules import module_bulk, module_check_strength, module_generate, module_history, module_passphrase, module_pin, module_settings
+from .modules import module_bulk, module_check_strength, module_generate, module_history, module_passphrase, module_pattern, module_pin, module_pronounceable, module_settings
 from .ui import clear, err, now_str, pause
 
 # ═══════════════════════════════════════════════════════════════
@@ -26,6 +26,8 @@ def main_menu() -> None:
             ("5", "Check        ", "Score an existing password",               C.ORANGE),
             ("6", "History      ", "View / export this session",               C.BLUE),
             ("7", "Settings     ", "Defaults, charset, output, clipboard",     C.DIM + C.WHITE),
+            ("8", "Pronounceable", "Easy-to-say, still random",                C.GREEN),
+            ("9", "Pattern      ", "Template: A a # ! ? c v x …",              C.CYAN),
         ]
         for num, name, desc, clr in items:
             print("  " + color(f"[{num}]", clr) + "  " +
@@ -50,6 +52,8 @@ def main_menu() -> None:
             "5": module_check_strength,
             "6": module_history,
             "7": module_settings,
+            "8": module_pronounceable,
+            "9": module_pattern,
             "H": lambda: (clear(), banner(), show_help()),
         }
 

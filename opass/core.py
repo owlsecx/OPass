@@ -194,3 +194,84 @@ def generate_passphrase(word_count: int = 4,
 def generate_pin(length: int = 6) -> str:
     """Cryptographically secure numeric PIN (no leading-zero issues)."""
     return "".join(str(secrets.randbelow(10)) for _ in range(length))
+
+
+# ── Pronounceable (phonetic) generator — v2.0 ─────────────────
+_CONSONANTS = "bcdfghjklmnpqrstvwxyz"
+_VOWELS = "aeiou"
+
+
+def generate_pronounceable(length: int = 12, add_digits: bool = True,
+                           add_symbol: bool = True) -> Tuple[str, float]:
+    """
+    Cryptographically secure, easy-to-say password built from consonant/vowel
+    syllables. Returns (password, true_entropy_bits) computed from the real pool
+    at each position. A trailing digit and symbol are added for charset coverage.
+    """
+    import math
+    length = max(4, length)
+    out: List[str] = []
+    bits = 0.0
+    reserve = (1 if add_digits else 0) + (1 if add_symbol else 0)
+    body_len = max(2, length - reserve)
+    for i in range(body_len):
+        pool = _CONSONANTS if i % 2 == 0 else _VOWELS
+        ch = secrets.choice(pool)
+        bits += math.log2(len(pool))
+        if secrets.randbelow(4) == 0:
+            ch = ch.upper()
+            bits += 1
+        out.append(ch)
+    if add_digits:
+        out.insert(secrets.randbelow(len(out) + 1), str(secrets.randbelow(10)))
+        bits += math.log2(10)
+    if add_symbol:
+        sym = "!@#$%^&*-_=+?"
+        out.insert(secrets.randbelow(len(out) + 1), secrets.choice(sym))
+        bits += math.log2(len(sym))
+    return "".join(out), round(bits, 1)
+
+
+# ── Pattern / template generator — v2.0 ───────────────────────
+_PATTERN_POOLS = {
+    "A": string.ascii_uppercase,
+    "a": string.ascii_lowercase,
+    "#": string.digits,
+    "d": string.digits,
+    "!": string.punctuation,
+    "s": string.punctuation,
+    "?": string.ascii_letters + string.digits + string.punctuation,
+    "c": _CONSONANTS,
+    "v": _VOWELS,
+    "C": _CONSONANTS.upper(),
+    "V": _VOWELS.upper(),
+    "x": "0123456789abcdef",
+    "X": "0123456789ABCDEF",
+}
+
+
+def generate_pattern(pattern: str) -> Tuple[str, float]:
+    """
+    Build a password from a template. Returns (password, true_entropy_bits).
+    Tokens: A a #/d !/s ? c v C V x X.  Backslash escapes the next char literal.
+    """
+    import math
+    if not pattern:
+        raise ValueError("Empty pattern.")
+    out: List[str] = []
+    bits = 0.0
+    i = 0
+    while i < len(pattern):
+        ch = pattern[i]
+        if ch == "\\" and i + 1 < len(pattern):
+            out.append(pattern[i + 1])
+            i += 2
+            continue
+        pool = _PATTERN_POOLS.get(ch)
+        if pool:
+            out.append(secrets.choice(pool))
+            bits += math.log2(len(pool))
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out), round(bits, 1)

@@ -9,7 +9,7 @@ from .banner_help import banner
 from .clipboard import _copy_to_clipboard
 from .colours import C, color
 from .config import _CFG, _HISTORY
-from .core import build_charset, generate_passphrase, generate_password, generate_pin
+from .core import build_charset, generate_passphrase, generate_password, generate_pattern, generate_pin, generate_pronounceable
 from .output_helpers import _display_passwords, _offer_clipboard, _save_bulk_csv, _save_passwords
 from .scoring import _COMMON_PASSWORDS, _STRENGTH_COLOR, _strength_bar, score_password
 from .ui import _prompt, _prompt_bool, _prompt_choice, _prompt_int, clear, err, nfo, ok, print_header, row, section, warn
@@ -140,6 +140,53 @@ def module_pin() -> None:
     if cfg.save_output:
         path = _save_passwords(pins, cfg.output_dir)
         ok(f"Saved → {path}")
+
+
+def module_pronounceable() -> None:
+    clear(); banner()
+    print_header("Pronounceable Passwords")
+    print()
+    nfo("Easy-to-say, syllable-based, still cryptographically random.")
+    print()
+    length  = _prompt_int("Length", 14, 6, 64)
+    count   = _prompt_int("Count", 1, 1, 100)
+    add_sym = _prompt_bool("Include a symbol?", True)
+    passwords: List[str] = []
+    for _ in range(count):
+        pw, _bits = generate_pronounceable(length, add_digits=True, add_symbol=add_sym)
+        passwords.append(pw)
+    _HISTORY.add("pronounceable", passwords)
+    _display_passwords(passwords)
+    if count == 1:
+        _offer_clipboard(passwords[0])
+    if _CFG.save_output:
+        ok(f"Saved → {_save_passwords(passwords, _CFG.output_dir)}")
+
+
+def module_pattern() -> None:
+    clear(); banner()
+    print_header("Pattern / Template Generator")
+    print()
+    nfo("Tokens:  A=UPPER  a=lower  #/d=digit  !/s=symbol  ?=any class")
+    nfo("         c=consonant  v=vowel  C/V=upper  x/X=hex   \\=literal")
+    print()
+    pattern = _prompt("Pattern", "Cvccvc##!")
+    if not pattern:
+        warn("No pattern entered."); return
+    count = _prompt_int("Count", 1, 1, 100)
+    passwords: List[str] = []
+    try:
+        for _ in range(count):
+            pw, _bits = generate_pattern(pattern)
+            passwords.append(pw)
+    except ValueError as e:
+        err(str(e)); return
+    _HISTORY.add("pattern", passwords)
+    _display_passwords(passwords)
+    if count == 1:
+        _offer_clipboard(passwords[0])
+    if _CFG.save_output:
+        ok(f"Saved → {_save_passwords(passwords, _CFG.output_dir)}")
 
 
 def module_bulk() -> None:

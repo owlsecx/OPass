@@ -64,7 +64,7 @@ def main_menu() -> None:
             if choice != "H":
                 pause()
         else:
-            err("Invalid option — choose 0-7 or H.")
+            err("Invalid option — choose 0-9 or H.")
             pause()
 
     # Graceful exit

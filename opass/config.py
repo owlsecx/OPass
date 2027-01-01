@@ -38,7 +38,10 @@ class OGenConfig:
         base = Path(os.environ.get("XDG_CONFIG_HOME",
                                    Path.home() / ".config"))
         d = base / "opass"
-        d.mkdir(parents=True, exist_ok=True)
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
         return d / "config.json"
 
     def load(self) -> None:
